@@ -1,0 +1,72 @@
+Explanation of "loadingip.py"
+
+This Python script demonstrates a simple loading animation and retrieves the local IP address of the machine.
+
+1. Importing Libraries
+
+The script starts by importing two modules:
+
+- "time": used to create delays.
+- "socket": used for network communication.
+
+2. Loading Animation
+
+A loop runs from 1 to 300:
+
+for i in range(1, 301):
+
+- It prints a loading message that updates on the same line.
+- "\r" returns the cursor to the beginning of the line.
+- "time.sleep(0.05)" creates a short delay to simulate loading.
+
+This creates a smooth animated "loading" effect in the terminal.
+
+3. Finish Message
+
+After the loop ends, the script prints:
+
+Termine
+
+This indicates that the loading process is complete.
+
+4. Creating a Network Connection
+
+The script creates a socket:
+
+socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+
+- "AF_INET" specifies IPv4.
+- "SOCK_STREAM" specifies TCP.
+
+5. Connecting to a Server
+
+s.connect(("8.8.8.8", 80))
+
+- The script connects to Google's public DNS server.
+- This is used only to establish a connection, not to send data.
+
+6. Getting the IP Address
+
+ip = s.getsockname()[0]
+
+- This retrieves the local IP address assigned to the machine.
+
+7. Closing the Connection
+
+s.close()
+
+8. Displaying the Result
+
+Finally, the script prints:
+
+your ip is : <IP address>
+
+Notes
+
+- The IP shown is the local (private) IP, not the public internet IP.
+- The loading animation is only for visual effect.
+- The script is safe and does not perform any harmful actions.
+
+Summary
+
+The script combines a simple visual loading effect with a basic networking technique to display the device’s local IP address.
